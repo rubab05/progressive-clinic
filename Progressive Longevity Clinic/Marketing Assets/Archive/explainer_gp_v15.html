@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Progressive Longevity — Visual Explainer + GP Referral v6</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+  :root {
+    --navy:#2A3670; --blue:#1B4F8A; --mid:#2E7BC4; --accent:#81b4d4;
+    --light:#D6E8F7; --pale:#F0F6FC; --gold:#C4A35A;
+    --muted:#5a6a80; --text:#1a1a2e;
+    --green:#1a7a4a; --amber:#b56a12; --red:#c0392b;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'DM Sans',sans-serif; background:#d0d8e0; }
+  .doc-label { text-align:center; font-size:10px; color:#888; letter-spacing:3px; text-transform:uppercase; padding:22px 0 8px; }
+
+  /* ===== VISUAL EXPLAINER ===== */
+  .explainer {
+    width:1024px; min-height:768px; margin:0 auto 40px;
+    background:white; display:flex; flex-direction:column;
+    overflow:hidden; box-shadow:0 10px 50px rgba(0,0,0,0.2);
+  }
+
+  /* HERO — rich gradient, full padding */
+  .exp-hero {
+    background:linear-gradient(135deg, var(--navy) 0%, var(--blue) 60%, var(--mid) 100%);
+    padding:32px 56px 28px;
+    display:flex; align-items:flex-start; justify-content:space-between;
+    position:relative; overflow:hidden;
+  }
+  .exp-hero::after {
+    content:''; position:absolute; bottom:-80px; right:-80px;
+    width:260px; height:260px;
+    border:3px solid rgba(255,255,255,0.06); border-radius:50%;
+  }
+  .exp-hero .logo-ph {
+    position:absolute; top:16px; left:56px;
+    border:1.5px dashed rgba(255,255,255,0.22); border-radius:4px;
+    padding:4px 16px; font-size:8px; font-weight:600; letter-spacing:2px;
+    text-transform:uppercase; color:rgba(255,255,255,0.28);
+  }
+  .exp-hero .eyebrow {
+    font-size:11px; font-weight:700; letter-spacing:3px;
+    text-transform:uppercase; color:var(--gold); margin-bottom:12px;
+    margin-top:28px;
+  }
+  .exp-hero h1 {
+    font-family:'Playfair Display',serif; font-size:38px; font-weight:900;
+    color:white; line-height:1.1; margin-bottom:12px;
+  }
+  .exp-hero p {
+    font-size:13px; color:rgba(255,255,255,0.72); line-height:1.6;
+    max-width:440px; font-weight:300;
+  }
+  .hero-stats { display:flex; gap:14px; flex-shrink:0; position:relative; z-index:1; margin-top:28px; }
+  .hero-stat {
+    background:rgba(255,255,255,0.1); border-radius:10px;
+    padding:18px 20px; border:1px solid rgba(255,255,255,0.15);
+    text-align:center; min-width:148px;
+  }
+  .hero-stat .su { font-size:9px; color:rgba(255,255,255,0.55); margin-bottom:5px; letter-spacing:0.5px; }
+  .hero-stat .sv { font-family:'DM Sans',sans-serif; font-size:28px; font-weight:700; color:white; }
+  .hero-stat .sl { font-size:9px; color:rgba(255,255,255,0.5); line-height:1.4; margin-top:4px; }
+
+  /* PHOTO STRIP */
+  .photo-strip {
+    height:52px; border:2px dashed var(--accent); background:rgba(214,232,247,0.3);
+    display:flex; align-items:center; justify-content:center;
+    gap:8px; color:var(--muted); font-size:9px; font-weight:600;
+    letter-spacing:1.5px; text-transform:uppercase;
+  }
+
+  /* THREE COLUMNS */
+  .exp-body { display:grid; grid-template-columns:1fr 1fr 1fr; flex:1; }
+
+  /* Col 1: Attributes — pale background */
+  .attr-col { background:var(--pale); padding:22px 24px; border-right:1px solid #d0e4f4; }
+  /* Col 2: Journey — white */
+  .journey-col { background:white; padding:22px 24px; border-right:1px solid #e5eef7; }
+  /* Col 3: Differentiators — subtle dark tint */
+  .diff-col { background:#f4f7fb; padding:22px 22px; display:flex; flex-direction:column; }
+
+  .col-title {
+    font-size:9px; font-weight:700; letter-spacing:2.5px;
+    text-transform:uppercase; color:var(--blue); margin-bottom:14px;
+    padding-bottom:8px; border-bottom:2px solid var(--light);
+  }
+
+  /* ATTRIBUTE CARDS */
+  .attr-grid { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+  .attr-card {
+    border-radius:7px; padding:9px 10px;
+    border:1px solid #d8e8f5; background:white;
+    box-shadow:0 1px 4px rgba(42,54,112,0.07);
+  }
+  .attr-card .an { font-size:9.5px; font-weight:600; color:var(--navy); margin-bottom:4px; line-height:1.3; }
+  .attr-badge { font-size:7.5px; font-weight:700; padding:2px 7px; border-radius:10px; display:inline-block; margin-bottom:5px; }
+  .s-opt { background:#e8f5ee; color:var(--green); }
+  .s-acc { background:#e8f0fb; color:var(--blue); }
+  .s-sub { background:#fff3e0; color:var(--amber); }
+  .s-hi  { background:#fdecea; color:var(--red); }
+  .attr-bar-w { height:3px; background:#dde8f2; border-radius:2px; }
+  .attr-bar { height:100%; border-radius:2px; }
+
+  /* JOURNEY PHASES */
+  .exp-phase { display:flex; gap:12px; margin-bottom:14px; padding-bottom:14px; border-bottom:1px solid #eef3f8; }
+  .exp-phase:last-child { border-bottom:none; margin-bottom:0; }
+  .exp-dot {
+    width:42px; height:42px; border-radius:50%; color:white;
+    font-family:'Playfair Display',serif; font-size:18px; font-weight:700;
+    display:flex; align-items:center; justify-content:center; flex-shrink:0;
+    box-shadow:0 2px 8px rgba(0,0,0,0.15);
+  }
+  .ep-name { font-size:12px; font-weight:700; color:var(--navy); }
+  .ep-time { font-size:9px; color:var(--mid); font-weight:600; margin:2px 0 5px; }
+  .ep-list { list-style:none; }
+  .ep-list li { font-size:9.5px; color:var(--muted); padding:1.5px 0 1.5px 10px; position:relative; line-height:1.4; }
+  .ep-list li::before { content:'·'; position:absolute; left:0; color:var(--mid); }
+
+  /* DIFFERENTIATOR ITEMS */
+  .d-item { display:flex; align-items:flex-start; gap:10px; padding:10px 0; border-bottom:1px solid #e4ecf4; }
+  .d-item:last-child { border-bottom:none; }
+  .d-icon {
+    width:32px; height:32px; background:var(--navy); border-radius:8px;
+    display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  }
+  .d-icon svg { width:15px; height:15px; stroke:var(--accent); fill:none; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; }
+  .d-strong { font-size:11px; color:var(--navy); display:block; font-weight:700; margin-bottom:2px; }
+  .d-span { font-size:9.5px; color:var(--muted); line-height:1.4; }
+
+  /* DARK FOOTER */
+  .exp-footer {
+    background:var(--navy); padding:16px 56px;
+    display:flex; align-items:center; justify-content:space-between; gap:20px;
+  }
+  .ef-price .pl { font-size:9px; color:rgba(255,255,255,0.5); margin-bottom:2px; }
+  .ef-price .pv { font-family:'DM Sans',sans-serif; font-size:22px; font-weight:700; color:white; }
+  .ef-price .ps { font-size:9px; color:rgba(255,255,255,0.5); margin-top:2px; max-width:200px; line-height:1.4; }
+  .ef-price .pr { font-size:8.5px; color:var(--accent); font-style:italic; margin-top:2px; }
+
+  .ef-qr-group { display:flex; gap:16px; align-items:center; }
+  .ef-qr-item { text-align:center; }
+  .ef-qr-item .qr-target { border-radius:5px; overflow:hidden; display:inline-block; margin-bottom:5px; }
+  .ef-qr-item .ql { font-size:8px; color:rgba(255,255,255,0.5); text-transform:uppercase; letter-spacing:1px; max-width:70px; line-height:1.4; }
+
+  .ef-contact { text-align:right; }
+  .ef-contact strong { font-size:12px; color:white; display:block; margin-bottom:3px; }
+  .ef-contact span { font-size:9px; color:rgba(255,255,255,0.45); display:block; line-height:1.85; }
+
+  /* ===== GP REFERRAL — preserve v5 styles ===== */
+  .gp-sheet { width:210mm; min-height:297mm; margin:0 auto 40px; background:white; display:flex; flex-direction:column; overflow:hidden; box-shadow:0 8px 40px rgba(0,0,0,0.18); }
+  .gp-hdr { background:var(--navy); padding:0; overflow:hidden; display:flex; align-items:center; justify-content:space-between; }
+  .gp-hdr .logo-ph-hdr { width:260px; height:48px; display:flex; align-items:center; padding:0 20px; border-right:1px solid rgba(255,255,255,0.1); flex-shrink:0; }
+  .gp-hdr .logo-ph-hdr span { border:1.5px dashed rgba(255,255,255,0.25); border-radius:3px; padding:4px 14px; font-size:8px; font-weight:600; letter-spacing:2px; text-transform:uppercase; color:rgba(255,255,255,0.3); }
+  .gp-badge { background:var(--gold); color:var(--navy); font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:5px 14px; border-radius:20px; margin-right:28px; flex-shrink:0; }
+  .gp-intro { padding:22px 32px 0; }
+  .gp-intro h2 { font-family:'Playfair Display',serif; font-size:20px; color:var(--navy); margin-bottom:5px; }
+  .gp-intro p { font-size:11.5px; color:var(--muted); line-height:1.7; margin-bottom:18px; padding-bottom:18px; border-bottom:1px solid #e0ebf5; max-width:480px; }
+  .gp-sec { padding:0 32px; margin-bottom:18px; }
+  .gp-sec-title { font-size:9px; font-weight:700; letter-spacing:2.5px; text-transform:uppercase; color:var(--blue); margin-bottom:10px; }
+  .refer-grid { display:grid; grid-template-columns:1fr 1fr; gap:7px; }
+  .r-card { background:var(--pale); border-radius:5px; padding:10px 12px; border-left:3px solid var(--mid); }
+  .r-card strong { font-size:11px; color:var(--navy); display:block; margin-bottom:2px; }
+  .r-card span { font-size:9.5px; color:var(--muted); line-height:1.4; }
+  .not-box { background:#fef9f0; border:1px solid #f0d8a0; border-radius:5px; padding:12px 16px; margin:0 32px 16px; }
+  .not-box h4 { font-size:8.5px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--amber); margin-bottom:7px; }
+  .not-box ul { list-style:none; display:grid; grid-template-columns:1fr 1fr; gap:3px 14px; }
+  .not-box ul li { font-size:10px; color:#6a4a10; padding-left:10px; position:relative; }
+  .not-box ul li::before { content:'·'; position:absolute; left:0; }
+  .steps { display:grid; grid-template-columns:repeat(4,1fr); gap:7px; }
+  .step { text-align:center; background:var(--pale); border-radius:5px; padding:10px 8px; border-top:3px solid var(--mid); }
+  .step-n { width:24px; height:24px; background:var(--navy); color:#fff; border-radius:50%; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; margin:0 auto 6px; font-family:'Playfair Display',serif; }
+  .step strong { font-size:10px; color:var(--navy); display:block; margin-bottom:2px; }
+  .step span { font-size:9px; color:var(--muted); line-height:1.4; }
+  .pos-box { margin:0 32px 16px; background:var(--navy); border-radius:5px; padding:14px 18px; }
+  .pos-box h4 { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--gold); margin-bottom:8px; }
+  .pos-box p { font-size:11px; color:rgba(255,255,255,0.7); line-height:1.7; }
+  .pos-box p strong { color:white; }
+  .gp-table { margin:0 32px 16px; border:1px solid #e0ebf5; border-radius:5px; overflow:hidden; }
+  .tbl-hdr { display:grid; grid-template-columns:2fr 3fr 1fr; background:var(--navy); padding:9px 12px; }
+  .tbl-hdr span { font-size:8.5px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:rgba(255,255,255,0.65); }
+  .tbl-row { display:grid; grid-template-columns:2fr 3fr 1fr; padding:8px 12px; border-top:1px solid #e0ebf5; align-items:center; }
+  .tbl-row:nth-child(even) { background:var(--pale); }
+  .tbl-row span { font-size:10px; color:var(--text); }
+  .tbl-row .pr { font-weight:700; color:var(--navy); }
+  .tbl-total { display:grid; grid-template-columns:2fr 3fr 1fr; padding:9px 12px; border-top:1px solid #e0ebf5; background:var(--navy); align-items:center; }
+  .gp-footer { background:var(--navy); padding:14px 32px; display:flex; align-items:center; justify-content:space-between; gap:14px; margin-top:auto; }
+  .gp-footer .ct { font-size:9px; color:rgba(255,255,255,0.5); line-height:1.85; }
+  .gp-footer .ct strong { color:white; }
+  .gp-footer .qr-group { display:flex; gap:14px; align-items:center; }
+  .gp-footer .qr-item { text-align:center; }
+  .gp-footer .qr-item .qr-target { border-radius:4px; overflow:hidden; display:inline-block; margin-bottom:3px; }
+  .gp-footer .qr-item .ql { font-size:7.5px; color:rgba(255,255,255,0.4); max-width:65px; line-height:1.4; display:block; }
+
+  .qr-target { display:inline-block; line-height:0; }
+  .qr-target canvas, .qr-target img { display:block !important; }
+</style>
+</head>
+<body>
+
+<!-- VISUAL EXPLAINER -->
+<p class="doc-label">VISUAL EXPLAINER — iPad / Clinic Screen (1024 × 768px)</p>
+<div class="explainer">
+
+  <div class="exp-hero">
+    <div class="logo-ph">[ Add logo ]</div>
+    <div>
+      <div class="eyebrow">Progressive Longevity Clinic · Leichhardt, Sydney</div>
+      <h1>Your Health.<br>Measured. Understood.<br>Optimised.</h1>
+      <p>A physician-led programme going beyond symptoms — giving you a complete picture of your biological health and a clear plan to improve it.</p>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="su">Initial Assessment Phase</div>
+        <div class="sv">$2,600</div>
+        <div class="sl">Covers all Phase 1 diagnostics &amp; consultations</div>
+      </div>
+    </div>
+  </div>
+
+  
+
+  <div class="exp-body">
+
+    <!-- Col 1: Health Attributes -->
+    <div class="attr-col">
+      <div class="col-title">10 Core Health Attributes</div>
+      <div class="attr-grid">
+        <div class="attr-card"><div class="an">Endothelial Health</div><span class="attr-badge s-acc">Acceptable</span><div class="attr-bar-w"><div class="attr-bar" style="width:55%;background:var(--mid);"></div></div></div>
+        <div class="attr-card"><div class="an">Strength</div><span class="attr-badge s-acc">Acceptable</span><div class="attr-bar-w"><div class="attr-bar" style="width:60%;background:var(--mid);"></div></div></div>
+        <div class="attr-card"><div class="an">CR Fitness</div><span class="attr-badge s-acc">Acceptable</span><div class="attr-bar-w"><div class="attr-bar" style="width:58%;background:var(--mid);"></div></div></div>
+        <div class="attr-card"><div class="an">Orthopaedic Health</div><span class="attr-badge s-sub">Sub-Optimal</span><div class="attr-bar-w"><div class="attr-bar" style="width:42%;background:var(--amber);"></div></div></div>
+        <div class="attr-card"><div class="an">Mental Wellbeing</div><span class="attr-badge s-opt">Optimal</span><div class="attr-bar-w"><div class="attr-bar" style="width:82%;background:var(--green);"></div></div></div>
+        <div class="attr-card"><div class="an">Insulin Sensitivity</div><span class="attr-badge s-acc">Acceptable</span><div class="attr-bar-w"><div class="attr-bar" style="width:55%;background:var(--mid);"></div></div></div>
+        <div class="attr-card"><div class="an">Sleep Quality</div><span class="attr-badge s-acc">Acceptable</span><div class="attr-bar-w"><div class="attr-bar" style="width:52%;background:var(--mid);"></div></div></div>
+        <div class="attr-card"><div class="an">Dental Health</div><span class="attr-badge s-opt">Optimal</span><div class="attr-bar-w"><div class="attr-bar" style="width:88%;background:var(--green);"></div></div></div>
+        <div class="attr-card"><div class="an">Visceral Fat</div><span class="attr-badge s-hi">High Risk</span><div class="attr-bar-w"><div class="attr-bar" style="width:25%;background:var(--red);"></div></div></div>
+        <div class="attr-card"><div class="an">Liver Health</div><span class="attr-badge s-acc">Acceptable</span><div class="attr-bar-w"><div class="attr-bar" style="width:64%;background:var(--mid);"></div></div></div>
+      </div>
+      <p style="font-size:8.5px;color:var(--muted);margin-top:10px;font-style:italic;line-height:1.5;">Sample profile shown. Your scores visualised in the Progressive Longevity App.</p>
+    </div>
+
+    <!-- Col 2: Journey -->
+    <div class="journey-col">
+      <div class="col-title">Your 12-Month Journey</div>
+      <div class="exp-phase">
+        <div class="exp-dot" style="background:#2E7BC4;color:#ffffff;">1</div>
+        <div>
+          <div class="ep-name">Initial Assessment</div>
+          <div class="ep-time">Weeks 0–6</div>
+          <ul class="ep-list">
+            <li>SEM Physician consultation + lifestyle assessment</li>
+            <li>Full biochemical panel (ApoB, Lp(a), insulin)</li>
+            <li>DEXA + VO₂ Max + VALD strength testing</li>
+            <li>Continuous Glucose Monitor (2–4 weeks)</li>
+            <li>Point-of-care ultrasound (cardiovascular, liver)</li>
+            <li>Dietitian nutritional profiling</li>
+            <li>Exercise Physiologist functional assessment</li>
+          </ul>
+        </div>
+      </div>
+      <div class="exp-phase">
+        <div class="exp-dot" style="background:#1B4F8A;color:#ffffff;">2</div>
+        <div>
+          <div class="ep-name">Implementation</div>
+          <div class="ep-time">Months 3–6</div>
+          <ul class="ep-list">
+            <li>Personalised exercise prescription + VO₂ zone training</li>
+            <li>Nutrition and metabolic strategy in action</li>
+            <li>Specialist review: refine longevity action plan</li>
+            <li>EP review: exercise adjustment + re-test</li>
+            <li>Dietitian review: reassess nutritional approach</li>
+          </ul>
+        </div>
+      </div>
+      <div class="exp-phase">
+        <div class="exp-dot" style="background:#2A3670;color:#ffffff;">3</div>
+        <div>
+          <div class="ep-name">Longitudinal Review</div>
+          <div class="ep-time">6 &amp; 12 Months</div>
+          <ul class="ep-list">
+            <li>Retesting against established baselines</li>
+            <li>Updated Core Health Attribute scores</li>
+            <li>Long-term protocol refinement</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Col 3: Why Progressive Longevity -->
+    <div class="diff-col">
+      <div class="col-title">Why Progressive Longevity</div>
+      <div class="d-item">
+        <div class="d-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="M12 7L10 13L7 17"/><path d="M12 7L14 13L18 17"/><line x1="10" y1="13" x2="14" y2="13"/></svg></div>
+        <div><div class="d-strong">Exercise is the medicine</div><div class="d-span">VO₂ Max and strength are the two strongest predictors of longevity. Our SEM physician puts them at the centre.</div></div>
+      </div>
+      <div class="d-item">
+        <div class="d-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="7" y1="7" x2="7" y2="12"/><line x1="17" y1="7" x2="17" y2="12"/><line x1="7" y1="17" x2="17" y2="17"/></svg></div>
+        <div><div class="d-strong">Not supplements. Not online.</div><div class="d-span">Face-to-face diagnostics and clinical care — all in-house at our Leichhardt clinic.</div></div>
+      </div>
+      <div class="d-item">
+        <div class="d-icon"><svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="2.5"/><path d="M4 21V19C4 17 6.2 15.5 9 15.5C11.8 15.5 14 17 14 19V21"/><circle cx="17" cy="8" r="2"/><path d="M14 21V19.5C14 18 15.5 17 17 17C18.5 17 20 18 20 19.5V21"/></svg></div>
+        <div><div class="d-strong">True multidisciplinary team</div><div class="d-span">SEM Physician, Exercise Physiologist and Dietitian — collaborating on your case.</div></div>
+      </div>
+      <div class="d-item">
+        <div class="d-icon"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="9" y1="7" x2="15" y2="7"/><line x1="9" y1="11" x2="15" y2="11"/><line x1="9" y1="15" x2="12" y2="15"/></svg></div>
+        <div><div class="d-strong">One integrated platform</div><div class="d-span">Progressive Longevity App — all results, reports and next steps in one secure dashboard.</div></div>
+      </div>
+      <div class="d-item">
+        <div class="d-icon"><svg viewBox="0 0 24 24"><path d="M12 3L4 6V12C4 16.4 7.4 20.5 12 22C16.6 20.5 20 16.4 20 12V6Z"/><polyline points="9,12 11,14 15,10"/></svg></div>
+        <div><div class="d-strong">Evidence-based, not trend-based</div><div class="d-span">Peer-reviewed longevity science — not supplements, biohacking trends or cosmetics.</div></div>
+      </div>
+      <div class="d-item">
+        <div class="d-icon"><svg viewBox="0 0 24 24"><path d="M12 21C12 21 3.5 15.5 3.5 9.5C3.5 6.5 5.8 4.5 8.5 4.5C10 4.5 11.3 5.2 12 6C12.7 5.2 14 4.5 15.5 4.5C18.2 4.5 20.5 6.5 20.5 9.5C20.5 15.5 12 21 12 21Z"/><polyline points="5.5,11.5 8,11.5 9.5,8.5 12,14.5 14,9.5 15.5,11.5 18.5,11.5"/></svg></div>
+        <div><div class="d-strong">GP-collaborative</div><div class="d-span">Specialist reports sent to your GP after each phase — enhancing their care, never replacing it.</div></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- DARK FOOTER with two QR codes -->
+  <div class="exp-footer">
+    <div class="ef-price">
+      <div class="pl">Initial Assessment Phase (Weeks 0–6) + 12-month App</div>
+      <div class="pv">$2,600 Total</div>
+      <div class="ps">Covers all Phase 1 diagnostics &amp; consultations</div>
+      <div class="pr">Phases 2 &amp; 3 billed at appointment — Medicare rebates applicable</div>
+      <div style="font-size:9px;color:rgba(255,255,255,0.55);font-style:italic;margin-top:4px;">*Additional fees may apply for external services if required</div>
+    </div>
+    <div class="ef-qr-group">
+      <div style="display:flex;align-items:center;gap:0;flex-shrink:0;"><div style="display:inline-block;background:#ffffff;padding:6px;line-height:0;flex-shrink:0;"><div class="qr-target" data-size="52" data-dark="#2A3670" data-light="#ffffff" id="qr-exp-suitability"></div></div><div style="width:1px;height:64px;background:rgba(255,255,255,0.25);margin:0 10px;flex-shrink:0;"></div><div style="display:inline-block;background:#ffffff;padding:6px;line-height:0;flex-shrink:0;"><div class="qr-target" data-size="52" data-dark="#2A3670" data-light="#ffffff" id="qr-exp-yt"></div></div></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;flex-shrink:0;"></div></div></div>
+      </div><div style="font-size:8px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,0.65);margin-top:5px;line-height:1.4;">Assess Suitability</div></div><div style="width:1px;background:rgba(255,255,255,0.2);align-self:stretch;margin:0 14px;"></div><div style="text-align:center;flex-shrink:0;"><div style="font-size:8px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,0.65);margin-top:5px;line-height:1.4;">Education Videos</div></div></div>
+    </div>
+    <div class="ef-contact">
+      <strong>Progressive Longevity Clinic</strong>
+      <span>121 Norton Street, Leichhardt NSW 2040</span>
+      <span>(02) 8540 8019 · office@progressivespecialists.com.au</span>
+      <span>YouTube: @ProgressiveSportsMedicine</span>
+      <span>www.progressivespecialists.com.au</span>
+    </div>
+  </div>
+
+</div>
+
+<!-- GP REFERRAL SHEET -->
+<p class="doc-label">GP REFERRAL SHEET — A4</p>
+<div class="gp-sheet">
+
+  <div class="gp-hdr">
+    <div style="background:var(--navy);height:40px;display:flex;align-items:center;padding:0 18px;">
+    <div style="border:1.5px dashed rgba(255,255,255,0.2);border-radius:3px;padding:4px 14px;font-size:8px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.28);">[ Logo ]</div>
+  </div>
+    <div class="gp-badge">GP Referral Information</div>
+  </div>
+
+  <div class="gp-intro">
+    <h2>Referring Your Patient to the<br>Progressive Longevity Programme</h2>
+    <p>The Progressive Longevity Clinic offers a comprehensive, physician-led programme for patients motivated to optimise their long-term health. Led by an ACSEP-affiliated Sport &amp; Exercise Medicine physician, this is a specialist-grade service designed to complement your ongoing care — not replace it. A formal specialist report is provided after each consultation phase.</p>
+  </div>
+
+  <div class="gp-sec">
+    <div class="gp-sec-title">Who to Consider Referring</div>
+    <div class="refer-grid">
+      <div class="r-card"><strong>Metabolic Risk Concerns</strong><span>Elevated visceral fat, pre-diabetes, insulin resistance, elevated ApoB or Lp(a) — proactive management focus.</span></div>
+      <div class="r-card"><strong>Cardiovascular Risk Reduction</strong><span>Motivated patients wanting evidence-based lifestyle intervention to reduce 10-year cardiovascular risk.</span></div>
+      <div class="r-card"><strong>Performance &amp; Fitness Optimisation</strong><span>Active patients wanting structured VO₂ Max, strength and metabolic data to optimise training for longevity.</span></div>
+      <div class="r-card"><strong>Health Conscious High-Performers (40–70+)</strong><span>Executives and professionals wanting a data-driven health audit and understanding of their biological age.</span></div>
+      <div class="r-card"><strong>Comprehensive Baseline Assessment</strong><span>Patients wanting a thorough independent health audit beyond the scope of a standard medical check.</span></div>
+      <div class="r-card"><strong>Family History of Chronic Disease</strong><span>Significant family history of cardiovascular disease, type 2 diabetes or cancer — proactive screening and prevention.</span></div>
+    </div>
+  </div>
+
+  <div class="not-box">
+    <h4>Patients Less Suited to This Programme</h4>
+    <ul>
+      <li>Active uncontrolled chronic disease requiring urgent management</li>
+      <li>Expecting a bulk-billed wellness check</li>
+      <li>Seeking cosmetic or anti-ageing aesthetics primarily</li>
+      <li>Unwilling to engage with lifestyle modification</li>
+      <li>Preferring online-only or telehealth-based care</li>
+      <li>Not ready for a structured 6–12 month programme commitment</li>
+    </ul>
+  </div>
+
+  <div class="gp-sec">
+    <div class="gp-sec-title">What Happens After Referral</div>
+    <div class="steps">
+      <div class="step"><div class="step-n" style="background:#2A3670;color:#ffffff;">1</div><strong>Patient Enquiry</strong><span>Patient completes online suitability form at our website</span></div>
+      <div class="step"><div class="step-n" style="background:#2A3670;color:#ffffff;">2</div><strong>Physician Review</strong><span>Our SEM physician reviews all forms before booking is confirmed</span></div>
+      <div class="step"><div class="step-n" style="background:#2A3670;color:#ffffff;">3</div><strong>Initial Assessment</strong><span>Weeks 0–6: full diagnostics, consultations and baseline report</span></div>
+      <div class="step"><div class="step-n" style="background:#2A3670;color:#ffffff;">4</div><strong>GP Report Sent</strong><span>Comprehensive specialist letter sent to you after each phase</span></div>
+    </div>
+  </div>
+
+  <div class="pos-box">
+    <h4>Our Position Relative to Your Care</h4>
+    <p>We position ourselves as a <strong>specialist longevity service that enhances your care</strong>, not a parallel GP service. We do not prescribe ongoing medications or manage acute illness. We focus on evidence-based lifestyle medicine — exercise, metabolic health and nutrition — and communicate all findings back to you via formal specialist reports. <strong>Your patient remains under your care.</strong></p>
+  </div>
+
+  <div class="gp-sec">
+    <div class="gp-sec-title">Healthlink Referrals: EDI drdsamra &nbsp;|&nbsp; Fax: (02) 8580 4899</div>
+  </div>
+
+  <div style="margin:0 32px 16px;">
+    <div style="height:260px;background:#F0F6FC;border:1px solid #D6E8F7;border-radius:5px;
+         display:flex;flex-direction:column;align-items:center;justify-content:center;
+         color:#5a6a80;font-size:9.5px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;
+         font-family:'DM Sans',sans-serif;gap:8px;">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#81b4d4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/>
+        <polyline points="21,15 16,10 5,21"/>
+      </svg>
+      Suggested: Team photo or clinic image · Landscape · 1200 × 520px
+    </div>
+  </div>
+  </div>
+
+  <div class="gp-footer">
+    <div class="ct">
+      <strong>Progressive Longevity Clinic</strong><br>
+      121 Norton Street, Leichhardt NSW 2040<br>
+      P: (02) 8540 8019 &nbsp;|&nbsp; F: (02) 8580 4899<br>
+      E: office@progressivespecialists.com.au<br>
+      Healthlink EDI: drdsamra &nbsp;|&nbsp; www.progressivespecialists.com.au
+    </div>
+    <div class="qr-group" style="display:flex;gap:12px;align-items:center;">
+        <div class="ql" style="font-size:8px;color:rgba(255,255,255,0.4);max-width:60px;line-height:1.4;display:block;">Suitability form</div>
+    <div style="display:flex;align-items:center;gap:10px;flex-shrink:0;"></div>
+    <div style="display:flex;align-items:center;gap:0;flex-shrink:0;"><div style="display:inline-block;background:#ffffff;padding:6px;line-height:0;flex-shrink:0;"><div class="qr-target" data-size="48" data-dark="#2A3670" data-light="#ffffff" id="qr-gp"></div></div><div style="width:1px;height:60px;background:rgba(255,255,255,0.25);margin:0 10px;flex-shrink:0;"></div><div style="display:inline-block;background:#ffffff;padding:6px;line-height:0;flex-shrink:0;"><div class="qr-target" data-size="48" data-dark="#2A3670" data-light="#ffffff" id="qr-gp-yt"></div></div></div>
+    </div></div></div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-size:8px;color:rgba(255,255,255,0.4);max-width:60px;line-height:1.4;">Education videos</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+
+<script>
+(function(){
+  var url = "https://www.progressivespecialists.com.au/longevity-consultation";
+  var ytUrl = "https://www.youtube.com/watch?v=mXPI34jiDWI&list=PLS1jg3x2hOTMexo2ieEO8CSYtNXmYNdGj&index=10";
+  document.querySelectorAll('.qr-target').forEach(function(el){
+    var qrUrl = (el.id && el.id.indexOf('yt') >= 0) ? ytUrl : url;
+    var size = parseInt(el.dataset.size || 80);
+    new QRCode(el, {
+      text: qrUrl,
+      width: size,
+      height: size,
+      colorDark: "#2A3670",
+      colorLight: "#ffffff",
+      correctLevel: QRCode.CorrectLevel.H
+    });
+    setTimeout(function(){
+      var c = el.querySelector('canvas');
+      var i = el.querySelector('img');
+      if(c){ c.style.width=size+'px'; c.style.height=size+'px'; c.style.display='block'; }
+      if(i){ i.style.width=size+'px'; i.style.height=size+'px'; i.style.display='block'; }
+    }, 50);
+  });
+})();
+</script>
+</body></html>

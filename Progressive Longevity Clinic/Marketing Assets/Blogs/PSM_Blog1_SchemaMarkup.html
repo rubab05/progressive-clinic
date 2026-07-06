@@ -1,0 +1,97 @@
+<!--
+  ============================================================
+  PSM Blog 1 — Schema Markup (JSON-LD)
+  ============================================================
+
+  WHERE THIS GOES:
+  Duda Editor → open Blog 1 post → ⋯ More → Settings → Page HTML → Body End HTML
+  Paste the entire <script> block below into that field.
+
+  IMPORTANT:
+  - Paste into the page-level Body End HTML, NOT the site-wide one.
+  - Each blog post needs its own schema with its own URL, headline, and dates.
+  - Update "datePublished" and "dateModified" to match actual publish/edit dates.
+  - Update "image" with the actual hero image URL once uploaded.
+  - Update "url" to match your final published post URL.
+
+  WHY IT MATTERS:
+  This tells Google your post is a medical article authored by named
+  qualified specialists, which improves how it appears in search results
+  (rich snippets, knowledge panel signals) and helps with E-E-A-T
+  (Experience, Expertise, Authoritativeness, Trust) — particularly
+  important for YMYL (Your Money or Your Life) health content.
+-->
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MedicalWebPage",
+  "headline": "Progressive Longevity: A Specialist-Led Approach to Healthspan in Sydney",
+  "description": "Specialist-led longevity care in Leichhardt, Sydney. Medicine 3.0 in practice — assessment, exercise as medicine, and long-term healthspan.",
+  "url": "https://progressivespecialists.com.au/blog/progressive-longevity-approach-sydney",
+  "image": "https://progressivespecialists.com.au/path/to/hero-image.jpg",
+  "datePublished": "2026-05-03",
+  "dateModified": "2026-05-03",
+  "inLanguage": "en-AU",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Dr David Samra",
+      "jobTitle": "Sport and Exercise Medicine Physician",
+      "affiliation": {
+        "@type": "MedicalOrganization",
+        "name": "Progressive Sports Medicine"
+      },
+      "url": "https://progressivespecialists.com.au/about/dr-david-samra"
+    },
+    {
+      "@type": "Person",
+      "name": "Cameron Hyde",
+      "jobTitle": "Exercise Physiologist",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Hyde EP Sydney"
+      }
+    }
+  ],
+  "publisher": {
+    "@type": "MedicalOrganization",
+    "name": "Progressive Sports Medicine",
+    "url": "https://progressivespecialists.com.au",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://progressivespecialists.com.au/path/to/logo.png"
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Leichhardt",
+      "addressRegion": "NSW",
+      "addressCountry": "AU"
+    }
+  },
+  "about": [
+    { "@type": "MedicalCondition", "name": "Cardiovascular disease prevention" },
+    { "@type": "MedicalCondition", "name": "Metabolic syndrome" },
+    { "@type": "Thing", "name": "Healthspan" },
+    { "@type": "Thing", "name": "Longevity medicine" },
+    { "@type": "Thing", "name": "Preventive medicine" }
+  ],
+  "audience": {
+    "@type": "PeopleAudience",
+    "geographicArea": {
+      "@type": "AdministrativeArea",
+      "name": "Sydney, Australia"
+    }
+  },
+  "specialty": [
+    "https://schema.org/Cardiovascular",
+    "https://schema.org/Pathology"
+  ],
+  "lastReviewed": "2026-05-03",
+  "reviewedBy": {
+    "@type": "Person",
+    "name": "Dr David Samra",
+    "jobTitle": "Sport and Exercise Medicine Physician"
+  }
+}
+</script>
